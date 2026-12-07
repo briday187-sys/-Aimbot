@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090611">
+<title>Pex Hub | Rayfield UI Aimbot Tutorial</title>
+<style>
+:root{--bg:#090611;--panel:#130e20;--panel2:#1a1230;--line:#302044;--purple:#a879ff;--pink:#e0a5ff;--text:#f5efff;--muted:#b5a8c9;--glow:0 0 28px #9b5cff30}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#48206c55,transparent 42%),radial-gradient(ellipse at 0% 40%,#26103c55,transparent 35%),var(--bg);color:var(--text);font:15px/1.65 Inter,system-ui,"Segoe UI",sans-serif}
+a{color:inherit;text-decoration:none}.layout{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+.sidebar{position:sticky;top:0;height:100vh;padding:26px 18px;background:#0d0916eF;border-right:1px solid var(--line);backdrop-filter:blur(16px)}
+.brand{display:flex;align-items:center;gap:12px;padding:5px 8px 25px}.logo{width:43px;height:43px;border-radius:14px;background:linear-gradient(135deg,#8d52e8,#e0a5ff);display:grid;place-items:center;color:#160c24;font-weight:900;font-size:19px;box-shadow:var(--glow)}
+.brand strong{display:block;font-size:18px;letter-spacing:.5px}.brand small{color:var(--muted);font-size:11px;letter-spacing:2px}
+.nav-label{margin:18px 10px 8px;color:#89799e;font-size:10px;letter-spacing:2px;text-transform:uppercase}
+.nav a{display:flex;align-items:center;gap:12px;padding:11px 13px;margin:4px 0;border:1px solid transparent;border-radius:11px;color:#bfb2d1;transition:.25s}
+.nav a:hover,.nav a.active{background:linear-gradient(90deg,#8b50dc25,#8b50dc08);border-color:#7045a055;color:white;transform:translateX(3px)}
+.nav .ico{width:20px;text-align:center;color:var(--pink)}
+.side-footer{position:absolute;bottom:22px;left:25px;color:#81728f;font-size:12px}
+main{max-width:1200px;width:100%;margin:auto;padding:34px clamp(20px,5vw,65px) 70px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:38px;color:var(--muted);font-size:13px}.status{border:1px solid #5c3d7a;border-radius:30px;padding:6px 12px;color:#d9bdff;background:#a66bff12}
+.hero{padding:38px;border:1px solid #4c3264;border-radius:23px;background:linear-gradient(125deg,#211333eF,#120d1dF2 65%);box-shadow:var(--glow);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:260px;height:260px;right:-70px;top:-110px;border-radius:50%;background:#a15dff25;filter:blur(5px)}
+.eyebrow{color:#c79cff;letter-spacing:3px;font-size:11px;font-weight:700}.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.12;margin:12px 0}.gradient{background:linear-gradient(90deg,#fff,#c69aff 55%,#edb5ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:650px;color:#c4b6d6}.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 17px;border:1px solid #9563d4;border-radius:11px;background:linear-gradient(135deg,#8e50db,#6334a7);color:white;font-weight:700;margin-top:12px;cursor:pointer;transition:.2s}.btn:hover{transform:translateY(-2px);box-shadow:var(--glow)}
+.section{margin-top:42px;scroll-margin-top:20px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:18px}.section h2{font-size:24px;margin:0}.section-head p{color:var(--muted);margin:4px 0 0;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{background:linear-gradient(145deg,#191126,#100b19);border:1px solid var(--line);border-radius:16px;padding:20px;transition:.25s}.card:hover{border-color:#8053b4;transform:translateY(-3px)}.card .big{font-size:23px}.card h3{margin:9px 0 4px;font-size:16px}.card p{color:var(--muted);font-size:13px;margin:0}
+.steps{display:grid;gap:13px}.step{display:grid;grid-template-columns:42px 1fr;gap:14px;padding:18px;border-radius:15px;border:1px solid var(--line);background:#130e1d}.num{width:38px;height:38px;border-radius:12px;background:#8e50db25;color:#d9b9ff;display:grid;place-items:center;font-weight:800}.step h3{margin:0 0 5px}.step p{margin:0;color:var(--muted);font-size:13px}
+.codebox{background:#090710;border:1px solid #39274b;border-radius:14px;overflow:hidden;margin-top:14px}.codehead{padding:10px 14px;background:#171020;color:#bda9d4;font-size:12px;display:flex;justify-content:space-between}.codebox pre{margin:0;padding:18px;overflow:auto;color:#e8d8ff;font:13px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace}.copy{border:0;background:#392451;color:#e8d8ff;border-radius:7px;padding:5px 9px;cursor:pointer}
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:16px}.control{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid #2b2038;color:#d8cce8}.switch{width:42px;height:23px;border:0;border-radius:20px;background:#493b58;padding:3px;cursor:pointer;transition:.2s}.switch:after{content:"";display:block;width:17px;height:17px;border-radius:50%;background:#eee;transition:.2s}.switch.on{background:#8b52ce}.switch.on:after{transform:translateX(19px);background:white}
+.range{width:100%;accent-color:#b17aff}.note{border-left:3px solid #a879ff;padding:12px 15px;background:#a879ff12;color:#cdbce0;border-radius:0 10px 10px 0;font-size:13px}
+footer{margin-top:55px;padding-top:22px;border-top:1px solid var(--line);text-align:center;color:#8f819f;font-size:12px}
+.mobile-menu{display:none;background:#21152e;border:1px solid var(--line);color:white;border-radius:9px;padding:8px 11px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{position:fixed;z-index:5;width:260px;transform:translateX(-105%);transition:.28s}.sidebar.open{transform:translateX(0)}.mobile-menu{display:inline-block}.grid{grid-template-columns:1fr 1fr}.demo{grid-template-columns:1fr}main{padding-top:20px}}
+@media(max-width:540px){.grid{grid-template-columns:1fr}.hero{padding:25px}.topbar{margin-bottom:22px}.hero h1{font-size:35px}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+ <div class="brand"><div class="logo">P</div><div><strong>PEX HUB</strong><small>RAYFIELD UI LAB</small></div></div>
+ <div class="nav-label">Navigation</div>
+ <nav class="nav">
+  <a class="active" href="#home"><span class="ico">⌂</span>ภาพรวม</a>
+  <a href="#learn"><span class="ico">▤</span>เริ่มต้นใช้งาน</a>
+  <a href="#components"><span class="ico">◇</span>องค์ประกอบ UI</a>
+  <a href="#demo"><span class="ico">◈</span>ทดลองหน้าตา UI</a>
+  <a href="#example"><span class="ico">⌘</span>ตัวอย่างโค้ด UI</a>
+ </nav>
+ <div class="nav-label">Information</div>
+ <nav class="nav"><a href="#safety"><span class="ico">ⓘ</span>ข้อควรรู้</a><a href="#credits"><span class="ico">✦</span>เครดิต</a></nav>
+ <div class="side-footer">Pex Hub · Learning Edition</div>
+</aside>
+<main>
+ <div class="topbar"><div><button class="mobile-menu" onclick="document.getElementById('sidebar').classList.toggle('open')">☰ เมนู</button> &nbsp; คู่มือ / Rayfield UI</div><span class="status">● ONLINE GUIDE</span></div>
+ <section class="hero" id="home">
+  <div class="eyebrow">WELCOME TO PEX HUB</div>
+  <h1><span class="gradient">Rayfield UI</span><br>AIMBOT INTERFACE GUIDE</h1>
+  <p>คู่มือเรียนรู้การออกแบบหน้าต่าง UI สไตล์ Rayfield สำหรับโปรเจกต์ Roblox โดยเน้นโครงสร้างเมนู ปุ่ม Toggle, Slider และการจัดการค่าตั้งค่า ตัวอย่างในเว็บนี้เป็น UI Demo เท่านั้น ไม่ได้ล็อกเป้าหมายหรือช่วยเล็งผู้เล่นจริง</p>
+  <a class="btn" href="#learn">เริ่มเรียนรู้ <span>→</span></a>
+ </section>
+ <section class="section" id="learn">
+  <div class="section-head"><div><h2>เริ่มต้นใช้งาน</h2><p>วางโครงสร้างก่อนเริ่มออกแบบหน้าต่างควบคุม</p></div></div>
+  <div class="steps">
+   <article class="step"><div class="num">01</div><div><h3>ทำความเข้าใจ UI Library</h3><p>Rayfield เป็นไลบรารี UI ที่ช่วยสร้าง Window, Tab, Section และ Controls ให้เป็นระบบ ควรตรวจสอบเอกสารและแหล่งที่มาของไลบรารีก่อนใช้งานทุกครั้ง</p></div></article>
+   <article class="step"><div class="num">02</div><div><h3>วางโครงสร้างหน้าต่าง</h3><p>เริ่มจาก Window หนึ่งหน้าต่าง แบ่ง Tab ตามหมวดหมู่ และใช้ Section แยกกลุ่มตัวเลือกเพื่อให้อ่านง่าย</p></div></article>
+   <article class="step"><div class="num">03</div><div><h3>เพิ่ม Controls</h3><p>ใช้ Toggle สำหรับเปิด/ปิดตัวเลือก, Slider สำหรับค่าตัวเลข และ Button สำหรับคำสั่งที่ผู้ใช้กดเอง</p></div></article>
+   <article class="step"><div class="num">04</div><div><h3>ทดสอบและปรับ UX</h3><p>ตรวจสอบข้อความ สถานะเริ่มต้น การตอบสนอง และการใช้งานบนหน้าจอขนาดเล็ก โดยไม่ผูก Controls เข้ากับระบบโกงเกม</p></div></article>
+  </div>
+ </section>
+ <section class="section" id="components">
+  <div class="section-head"><div><h2>องค์ประกอบหลัก</h2><p>ส่วนประกอบที่ใช้บ่อยในการสร้าง UI Dashboard</p></div></div>
+  <div class="grid">
+   <div class="card"><div class="big">▣</div><h3>Window</h3><p>หน้าต่างหลักของ UI ใช้กำหนดชื่อและข้อมูลผู้สร้าง</p></div>
+   <div class="card"><div class="big">▤</div><h3>Tab</h3><p>แบ่งหมวดหมู่ เช่น Main, Visuals และ Settings</p></div>
+   <div class="card"><div class="big">☷</div><h3>Section</h3><p>จัดกลุ่ม Controls ที่มีหน้าที่ใกล้เคียงกัน</p></div>
+   <div class="card"><div class="big">◉</div><h3>Toggle</h3><p>ตัวเลือกแบบเปิด/ปิด พร้อมแสดงสถานะปัจจุบัน</p></div>
+   <div class="card"><div class="big">↔</div><h3>Slider</h3><p>ตัวปรับค่าตัวเลขภายในช่วงที่กำหนด</p></div>
+   <div class="card"><div class="big">▣</div><h3>Button</h3><p>ปุ่มสั่งงาน เช่น Reset หรือแสดงข้อมูลเพิ่มเติม</p></div>
+  </div>
+ </section>
+ <section class="section" id="demo">
+  <div class="section-head"><div><h2>ทดลองหน้าตา UI</h2><p>ตัวอย่างการทำงานของ Controls บนหน้าเว็บนี้</p></div></div>
+  <div class="demo">
+   <div class="card">
+    <div class="eyebrow">PEX HUB · DEMO PANEL</div><h3 style="font-size:20px">Interface Settings</h3>
+    <div class="control"><span>เปิดใช้งาน UI Demo</span><button class="switch on" aria-label="toggle demo"></button></div>
+    <div class="control"><span>แสดง FOV วงตัวอย่าง</span><button class="switch" aria-label="toggle fov"></button></div>
+    <div class="control"><span>แสดงสถานะทีม (ตัวอย่าง)</span><button class="switch" aria-label="toggle team"></button></div>
+    <p style="color:var(--muted);font-size:12px">สวิตช์ทั้งหมดเปลี่ยนเฉพาะสถานะการแสดงผลในหน้านี้</p>
+   </div>
+   <div class="card">
+    <h3>ปรับขนาดวงตัวอย่าง</h3><p style="color:var(--muted);font-size:13px">ค่า UI Demo: <strong id="rangeValue" style="color:#d8b8ff">120</strong> px</p>
+    <input class="range" id="range" type="range" min="40" max="240" value="120">
+    <div style="height:190px;display:grid;place-items:center;background:#0b0811;border-radius:12px;margin-top:14px;overflow:hidden">
+     <div id="circle" style="width:120px;height:120px;border:2px solid #bd8bff;border-radius:50%;box-shadow:0 0 18px #a66aff55;transition:.15s"></div>
+    </div>
+   </div>
+  </div>
+ </section>
+ <section class="section" id="example">
+  <div class="section-head"><div><h2>ตัวอย่างโค้ด UI</h2><p>ตัวอย่างแนวคิดสำหรับ Toggle และ Slider ในหน้าเว็บ HTML</p></div></div>
+  <div class="note">ตัวอย่างต่อไปนี้เป็น JavaScript สำหรับควบคุมหน้าเว็บสาธิต ไม่ใช่สคริปต์ Aimbot และไม่เชื่อมต่อกับเกมหรือผู้เล่น</div>
+  <div class="codebox"><div class="codehead"><span>HTML · Toggle</span><button class="copy" data-copy="&lt;label&gt;&lt;input type=&quot;checkbox&quot; id=&quot;demoToggle&quot;&gt; เปิดใช้งานตัวเลือก&lt;/label&gt;">คัดลอก</button></div><pre><code>&lt;label&gt;
+  &lt;input type="checkbox" id="demoToggle"&gt;
+  เปิดใช้งานตัวเลือก
+&lt;/label&gt;</code></pre></div>
+  <div class="codebox"><div class="codehead"><span>HTML · Slider</span><button class="copy" data-copy="&lt;input type=&quot;range&quot; min=&quot;40&quot; max=&quot;240&quot; value=&quot;120&quot;&gt;">คัดลอก</button></div><pre><code>&lt;input type="range" min="40" max="240" value="120"&gt;</code></pre></div>
+ </section>
+ <section class="section" id="safety">
+  <div class="section-head"><div><h2>ข้อควรรู้</h2><p>แนวทางใช้งานอย่างรับผิดชอบ</p></div></div>
+  <div class="card"><p style="color:var(--muted);margin:0">เว็บไซต์นี้เป็นสื่อการเรียนรู้ด้านการออกแบบ UI เท่านั้น ไม่ได้แจก executor, exploit, ระบบล็อกเป้าหมาย หรือระบบช่วยเล็งเพื่อเอาเปรียบผู้เล่นอื่น หากพัฒนาเกมของตัวเอง ให้ทดสอบระบบช่วยเล็งในสภาพแวดล้อมที่คุณเป็นเจ้าของและได้รับอนุญาต</p></div>
+ </section>
+ <footer id="credits">DESIGNED BY <strong style="color:#d4b0ff">PEX</strong> · PEX HUB © 2026<br>Rayfield UI Learning Edition</footer>
+</main>
+</div>
+<script>
+document.querySelectorAll('.switch').forEach(btn=>btn.addEventListener('click',()=>btn.classList.toggle('on')));
+const range=document.getElementById('range'), circle=document.getElementById('circle'), value=document.getElementById('rangeValue');
+range.addEventListener('input',()=>{circle.style.width=range.value+'px';circle.style.height=range.value+'px';value.textContent=range.value});
+document.querySelectorAll('.copy').forEach(btn=>btn.addEventListener('click',async()=>{const raw=btn.dataset.copy;try{await navigator.clipboard.writeText(raw);btn.textContent='คัดลอกแล้ว';setTimeout(()=>btn.textContent='คัดลอก',1300)}catch(e){btn.textContent='คัดลอกไม่ได้'}}));
+document.querySelectorAll('.nav a').forEach(link=>link.addEventListener('click',()=>{document.querySelectorAll('.nav a').forEach(a=>a.classList.remove('active'));link.classList.add('active');document.getElementById('sidebar').classList.remove('open')}));
+</script>
+</body>
+</html>
